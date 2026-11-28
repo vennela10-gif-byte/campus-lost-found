@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Campus Lost & Found</h1>
+
+       <nav>
+    <a href="index.html">Home</a>
+    <a href="items.html">Browse Items</a>
+    <a href="login.html">Student Login</a>
+    <a href="register.html">Register</a>
+    <a href="#" onclick="logoutUser(); return false;">Logout</a>
+</nav>
+    </header>
+
+    <section class="hero">
+        <h2>Lost Something on Campus?</h2>
+
+        <p>
+            Don't worry! Our Campus Lost & Found Portal helps
+            students report lost belongings, discover found items
+            and reconnect with their valuable possessions.
+        </p>
+
+        <a href="items.html" class="btn">Browse Items</a>
+        <a href="register.html" class="btn">Get Started</a>
+    </section>
+
+    <main class="home-container">
+
+        <h2>What Would You Like To Do?</h2>
+        <p>Choose an option to get started with the portal.</p>
+
+        <div class="home-cards">
+
+            <div class="home-card">
+                <h3>🎒 Browse Items</h3>
+                <p>Explore lost and found belongings reported by students.</p>
+                <a href="items.html" class="btn">Explore Items</a>
+            </div>
+
+            <div class="home-card">
+                <h3>📝 Report an Item</h3>
+                <p>Report something you have lost or found on campus.</p>
+                <a href="report.html" class="btn">Report Now</a>
+            </div>
+
+            <div class="home-card">
+                <h3>🔐 Student Login</h3>
+                <p>Sign in to report items, submit claims and track claim status.</p>
+                <a href="login.html" class="btn">Student Login</a>
+            </div>
+
+            <div class="home-card">
+                <h3>🛡️ Admin Login</h3>
+                <p>Sign in with your administrator account to manage listings and claims.</p>
+                <a href="login.html" class="btn">Admin Login</a>
+            </div>
+
+            <div class="home-card">
+                <h3>📋 My Claims</h3>
+                <p>Check your submitted claims and see whether they are pending, approved or rejected.</p>
+                <a href="myclaims.html" class="btn"
+                   onclick="return checkLogin()">View My Claims</a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Campus Lost & Found Portal</p>
+    </footer>
+
+    <script>
+        function checkLogin() {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                alert("Please login first to view your claims.");
+                window.location.href = "login.html";
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Lost or Found Item</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h1>Campus Lost & Found</h1>
+        <h2>Report Lost or Found Item</h2>
+
+        <form id="itemForm">
+            <input type="text" id="itemName" placeholder="Item Name" required>
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Books</option>
+                <option>ID Cards</option>
+                <option>Clothing</option>
+                <option>Accessories</option>
+                <option>Others</option>
+            </select>
+
+            <textarea id="description" placeholder="Description" required></textarea>
+
+            <input type="text" id="location" placeholder="Location" required>
+
+            <input type="date" id="date" required>
+
+            <select id="listingType" required>
+                <option value="">Select Type</option>
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+            </select>
+
+            <button type="submit">Submit Report</button>
+        </form>
+
+        <p><a href="student-dashboard.html">Back to Dashboard</a></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

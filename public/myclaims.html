@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Claims | Campus Lost & Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Campus Lost & Found</h1>
+        <h2>My Claims</h2>
+    </header>
+
+    <main class="claims-container">
+        <h2>My Submitted Claims</h2>
+
+        <div id="claimsList">Loading your claims...</div>
+
+        <p><a href="student-dashboard.html">Back to Dashboard</a></p>
+    </main>
+
+    <script>
+        const API_URL = "http://localhost:3000/api";
+
+        async function loadMyClaims() {
+            const claimsList = document.getElementById("claimsList");
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                claimsList.textContent = "Please login first.";
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/claims/my`, {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load claims");
+                }
+
+                claimsList.innerHTML = "";
+
+                const claims = data.claims || [];
+
+                if (claims.length === 0) {
+                    claimsList.textContent = "You have not submitted any claims yet.";
+                    return;
+                }
+
+                claims.forEach(claim => {
+                    const card = document.createElement("div");
+                    card.className = "claim-card";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = claim.item
+                        ? claim.item.itemName
+                        : "Unknown Item";
+
+                    const reason = document.createElement("p");
+                    reason.textContent =
+                        "Reason: " + (claim.description || "Not provided");
+
+                    const contact = document.createElement("p");
+                    contact.textContent =
+                        "Contact Number: " + (claim.contactNumber || "Not provided");
+
+                    const status = document.createElement("p");
+                    status.textContent = "Status: " + claim.status;
+                    status.className =
+                        "claim-status " + claim.status.toLowerCase();
+
+                    card.appendChild(heading);
+                    card.appendChild(reason);
+                    card.appendChild(contact);
+                    card.appendChild(status);
+
+                    claimsList.appendChild(card);
+                });
+
+            } catch (error) {
+                claimsList.textContent = error.message;
+            }
+        }
+
+        loadMyClaims();
+    </script>
+
+</body>
+</html>

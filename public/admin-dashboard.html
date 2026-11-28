@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Campus Lost & Found</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #edf2f8;
+    color: #172b4d;
+}
+
+header {
+    background: #071b33;
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 17px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 4px;
+}
+
+.logout {
+    background: #dc3545;
+}
+
+.approve {
+    background: #15803d;
+}
+
+.reject {
+    background: #dc2626;
+}
+
+.save {
+    background: #145da0;
+}
+
+button:hover {
+    filter: brightness(0.88);
+}
+
+main {
+    width: 92%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+.welcome {
+    margin-bottom: 28px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    color: #071b33;
+}
+
+.welcome p {
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #145da0;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.pending-stat { border-color: #f59e0b; }
+.approved-stat { border-color: #16a34a; }
+.rejected-stat { border-color: #dc2626; }
+.items-stat { border-color: #008c95; }
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 28px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    color: #102a43;
+}
+
+.claim-card, .item-card {
+    border: 1px solid #dbe3ed;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #fbfdff;
+}
+
+.claim-card h3, .item-card h3 {
+    color: #145da0;
+    margin-bottom: 10px;
+}
+
+.claim-card p, .item-card p {
+    margin: 7px 0;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.status.pending {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.status.approved {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.status.rejected {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.item-card select {
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin: 8px 0;
+}
+
+.empty {
+    color: #64748b;
+    padding: 15px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #64748b;
+}
+
+@media(max-width: 950px) {
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .section {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Campus Lost & Found</h1>
+        <p>Administration Portal</p>
+    </div>
+    
+    <a href="index.html" class="home-btn">Home</a>
+    <button class="logout" onclick="logoutAdmin()">Logout</button>
+</div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Welcome, Administrator!</h2>
+        <p>Manage item listings, student claims and campus recovery activities.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Claims</h3>
+            <p id="totalClaims">0</p>
+        </div>
+
+        <div class="stat-card pending-stat">
+            <h3>Pending</h3>
+            <p id="pendingClaims">0</p>
+        </div>
+
+        <div class="stat-card approved-stat">
+            <h3>Approved</h3>
+            <p id="approvedClaims">0</p>
+        </div>
+
+        <div class="stat-card rejected-stat">
+            <h3>Rejected</h3>
+            <p id="rejectedClaims">0</p>
+        </div>
+
+        <div class="stat-card items-stat">
+            <h3>Total Items</h3>
+            <p id="totalItems">0</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Student Claims Management</h2>
+        <div id="claimsList">Loading claims...</div>
+    </section>
+
+    <section class="section">
+        <h2>Manage Lost & Found Items</h2>
+        <div id="itemsList">Loading items...</div>
+    </section>
+
+</main>
+
+<footer>
+    Campus Lost & Found Portal | Admin Panel
+</footer>
+
+<script>
+const API_URL = "http://localhost:3000/api";
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+function logoutAdmin() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+async function loadDashboard() {
+    const token = getToken();
+
+    if (!token) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const [claimResponse, itemResponse] = await Promise.all([
+            fetch(`${API_URL}/claims/all`, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }),
+            fetch(`${API_URL}/items`, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
+        ]);
+
+        const claimData = await claimResponse.json();
+        const itemData = await itemResponse.json();
+
+        if (!claimResponse.ok) {
+            throw new Error(claimData.message || "Unable to load claims");
+        }
+
+        if (!itemResponse.ok) {
+            throw new Error(itemData.message || "Unable to load items");
+        }
+
+        const claims = claimData.claims || [];
+        const items = itemData.items || [];
+
+        document.getElementById("totalClaims").textContent = claims.length;
+        document.getElementById("pendingClaims").textContent =
+            claims.filter(c => c.status === "Pending").length;
+        document.getElementById("approvedClaims").textContent =
+            claims.filter(c => c.status === "Approved").length;
+        document.getElementById("rejectedClaims").textContent =
+            claims.filter(c => c.status === "Rejected").length;
+        document.getElementById("totalItems").textContent = items.length;
+
+        displayClaims(claims);
+        displayItems(items);
+
+    } catch (error) {
+        document.getElementById("claimsList").textContent = error.message;
+        document.getElementById("itemsList").textContent = error.message;
+    }
+}
+
+function displayClaims(claims) {
+    const container = document.getElementById("claimsList");
+    container.innerHTML = "";
+
+    if (claims.length === 0) {
+        container.innerHTML = '<p class="empty">No claims submitted yet.</p>';
+        return;
+    }
+
+    claims.forEach(claim => {
+        const card = document.createElement("div");
+        card.className = "claim-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = claim.item
+            ? claim.item.itemName
+            : "Unknown Item";
+
+        const student = document.createElement("p");
+        student.textContent = "Student: " +
+            (claim.claimedBy?.name || claim.claimedBy?.email || "Student");
+
+        const reason = document.createElement("p");
+        reason.textContent = "Reason: " +
+            (claim.description || "Not provided");
+
+        const contact = document.createElement("p");
+        contact.textContent = "Contact: " +
+            (claim.contactNumber || "Not provided");
+
+        const status = document.createElement("span");
+        status.className = "status " + claim.status.toLowerCase();
+        status.textContent = claim.status;
+
+        card.appendChild(heading);
+        card.appendChild(student);
+        card.appendChild(reason);
+        card.appendChild(contact);
+        card.appendChild(document.createElement("br"));
+        card.appendChild(status);
+
+        if (claim.status === "Pending") {
+            const approve = document.createElement("button");
+            approve.className = "approve";
+            approve.textContent = "Approve";
+            approve.addEventListener("click", () => {
+                updateClaim(claim._id, "Approved");
+            });
+
+            const reject = document.createElement("button");
+            reject.className = "reject";
+            reject.textContent = "Reject";
+            reject.addEventListener("click", () => {
+                updateClaim(claim._id, "Rejected");
+            });
+
+            card.appendChild(document.createElement("br"));
+            card.appendChild(approve);
+            card.appendChild(reject);
+        }
+
+        container.appendChild(card);
+    });
+}
+
+async function updateClaim(claimId, status) {
+    const token = getToken();
+
+    try {
+        const response = await fetch(`${API_URL}/claims/${claimId}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ status })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to update claim");
+        }
+
+        alert(data.message || `Claim ${status.toLowerCase()} successfully.`);
+        loadDashboard();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+function displayItems(items) {
+    const container = document.getElementById("itemsList");
+    container.innerHTML = "";
+
+    if (items.length === 0) {
+        container.innerHTML = '<p class="empty">No items reported yet.</p>';
+        return;
+    }
+
+    items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.itemName;
+
+        const details = document.createElement("p");
+        details.textContent =
+            `Type: ${item.listingType} | Category: ${item.category} | Location: ${item.location}`;
+
+        const currentStatus = document.createElement("p");
+        currentStatus.textContent = "Current Status: " + item.status;
+
+        const select = document.createElement("select");
+
+        ["Available", "Claimed", "Recovered"].forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            select.appendChild(option);
+        });
+
+        select.value = item.status;
+
+        const saveButton = document.createElement("button");
+        saveButton.className = "save";
+        saveButton.textContent = "Update Status";
+
+        saveButton.addEventListener("click", () => {
+            updateItemStatus(item._id, select.value);
+        });
+
+        card.appendChild(heading);
+        card.appendChild(details);
+        card.appendChild(currentStatus);
+        card.appendChild(document.createElement("br"));
+        card.appendChild(select);
+        card.appendChild(saveButton);
+
+        container.appendChild(card);
+    });
+}
+
+async function updateItemStatus(itemId, status) {
+    const token = getToken();
+
+    try {
+        const response = await fetch(`${API_URL}/items/${itemId}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ status })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to update item");
+        }
+
+        alert(data.message || "Item status updated.");
+        loadDashboard();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>

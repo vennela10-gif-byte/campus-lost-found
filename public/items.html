@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Campus Lost & Found</h1>
+        <h2>Available Items</h2>
+    </header>
+
+    <main>
+        <div id="itemList">Loading items...</div>
+        <p><a href="student-dashboard.html">Back to Dashboard</a></p>
+    </main>
+
+    <script>
+        const API_URL = "http://localhost:3000/api";
+
+        async function loadItems() {
+            const itemList = document.getElementById("itemList");
+            const token = localStorage.getItem("token");
+
+            try {
+                const response = await fetch(`${API_URL}/items`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load items");
+                }
+
+                itemList.innerHTML = "";
+
+                const items = data.items || [];
+
+                if (items.length === 0) {
+                    itemList.textContent = "No items available.";
+                    return;
+                }
+
+                items.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "item-card";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = item.itemName;
+
+                    const details = document.createElement("p");
+                    details.textContent =
+                        `Category: ${item.category} | Location: ${item.location} | Type: ${item.listingType} | Status: ${item.status}`;
+
+                    const claimButton = document.createElement("button");
+                    claimButton.textContent = "Claim Item";
+
+                    claimButton.disabled = !token ||
+                        item.status !== "Available" ||
+                        item.listingType !== "Found";
+
+                    claimButton.addEventListener("click", () => {
+                        submitClaim(item._id);
+                    });
+
+                    card.appendChild(heading);
+                    card.appendChild(details);
+                    card.appendChild(claimButton);
+                    itemList.appendChild(card);
+                });
+
+            } catch (error) {
+                itemList.textContent = error.message;
+            }
+        }
+
+        async function submitClaim(itemId) {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                alert("Please login first.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            const description = prompt("Why are you claiming this item?");
+
+            if (!description || !description.trim()) {
+                alert("Please enter a reason.");
+                return;
+            }
+
+            const contactNumber = prompt("Enter your contact number:");
+
+            if (!contactNumber || !contactNumber.trim()) {
+                alert("Please enter your contact number.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/claims`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        item: itemId,
+                        description: description.trim(),
+                        contactNumber: contactNumber.trim()
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Claim submission failed");
+                }
+
+                alert(data.message || "Your claim was submitted successfully!");
+                window.location.href = "myclaims.html";
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        loadItems();
+    </script>
+</body>
+</html>
