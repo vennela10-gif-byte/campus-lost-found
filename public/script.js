@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api";
+const API_URL = "http://https://campus-lost-found-0inu.onrender.com/api";
 
 // Get saved login token
 const getToken = () => localStorage.getItem("token");
