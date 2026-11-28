@@ -152,11 +152,14 @@ exports.updateItem = async (req, res) => {
             });
         }
 
-        if (item.reportedBy.toString() !== req.user.id) {
-            return res.status(403).json({
-                message: "You can only update your own items"
-            });
-        }
+        if (
+    item.reportedBy.toString() !== req.user.id &&
+    req.user.role !== "admin"
+) {
+    return res.status(403).json({
+        message: "You can only update your own items"
+    });
+}
 
         const allowedFields = [
             "itemName",
